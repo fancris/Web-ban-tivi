@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thanh toán</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Xác nhận thanh toán</h1>
+    <a href="index.html" class="btn-login">Quay lại cửa hàng</a>
+  </header>
+
+  <div style="max-width: 500px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px;">
+    <h2>Thông tin giao hàng</h2>
+    <div id="order-summary" style="margin-bottom: 20px; color: red; font-weight: bold;"></div>
+    
+    <input type="text" id="name" placeholder="Họ và tên" style="width: 100%; padding: 10px; margin-bottom: 10px;"><br>
+    <input type="text" id="phone" placeholder="Số điện thoại" style="width: 100%; padding: 10px; margin-bottom: 10px;"><br>
+    <textarea id="address" placeholder="Địa chỉ giao hàng" style="width: 100%; padding: 10px; height: 100px;"></textarea><br>
+    
+    <button onclick="xacNhanDatHang()" style="width: 100%; background: orange; color: white; border: none; padding: 15px; font-weight: bold; cursor: pointer; margin-top: 10px;">XÁC NHẬN ĐẶT HÀNG</button>
+  </div>
+
+  <script>
+    // Hiển thị tên sản phẩm đang mua từ URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const productName = urlParams.get('product');
+    if(productName) {
+      document.getElementById('order-summary').innerText = "Bạn đang đặt mua: " + productName;
+    }
+
+    function xacNhanDatHang() {
+      const name = document.getElementById('name').value;
+      if(!name) {
+        alert("Vui lòng nhập họ tên!");
+        return;
+      }
+      alert("Chúc mừng " + name + "! Đơn hàng của bạn đã được ghi nhận.");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

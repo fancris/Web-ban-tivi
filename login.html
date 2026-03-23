@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập - Shop Tivi</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 80px auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      background: white;
+      text-align: center;
+    }
+    .auth-input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    .btn-auth {
+      width: 100%;
+      font-weight: bold;
+      background: orange;
+      color: white;
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-container">
+  <h2>Chào mừng trở lại!</h2>
+  <input type="email" id="email" class="auth-input" placeholder="Email đăng nhập">
+  <input type="password" id="password" class="auth-input" placeholder="Mật khẩu">
+  
+  <button onclick="login()" class="btn-auth">ĐĂNG NHẬP</button>
+  
+  <p style="margin-top: 20px;">Chưa có tài khoản? <a href="register.html" style="color: orange;">Đăng ký ngay</a></p>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

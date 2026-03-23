@@ -1,0 +1,154 @@
+body {
+  font-family: Arial;
+  text-align: center;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  background: #222;
+  color: white;
+}
+.btn-login {
+  background: orange;
+  color: white;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  background: #ff8c00;
+}
+#user-info span {
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.btn-logout {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#product-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap; /* Cho phép xuống hàng nếu nhiều sản phẩm */
+  align-items: stretch; /* Ép các card có chiều cao bằng nhau */
+}
+
+.card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  width: 250px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column; /* Sắp xếp nội dung bên trong theo chiều dọc */
+  justify-content: space-between; /* Đẩy nút bấm xuống dưới cùng */
+  background: white;
+  transition: all 0.3s ease-in-out; /* Tạo hiệu ứng mượt mà cho mọi thay đổi */
+  cursor: pointer; /* Biến con trỏ thành hình bàn tay */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Bóng đổ nhẹ mặc định */
+}
+.card:hover {
+  transform: translateY(-5px); /* Nhấc thẻ lên cao 5px */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Làm bóng đổ đậm và rộng hơn */
+  border-color: #ff9800; /* Đổi màu viền thành màu cam (tùy chọn) */
+}
+
+.card img {
+  width: 100%;
+  height: 180px; /* Cố định chiều cao cho ảnh */
+  object-fit: cover; /* Cắt ảnh vừa khít khung mà không bị méo */
+  border-radius: 5px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+  display: block;
+}
+.card:hover img {
+  transform: scale(1.1); /* Phóng to ảnh lên 105% */
+}
+/* Khung chứa ảnh để định vị chữ đè lên */
+.card-img-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+}
+button {
+  background: orange;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+.view-detail-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Nền đen mờ 50% */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0; /* Mặc định ẩn đi */
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.view-detail-overlay span {
+  color: white;
+  border: 1px solid white;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+.card:hover .view-detail-overlay {
+  opacity: 1; /* Hiện chữ lên */
+}
+/* Tách 2 nút sang 2 bên và tạo gap */
+.card-buttons {
+  display: flex; /* Dùng Flexbox */
+  justify-content: space-between; /* Đẩy 2 phần tử con sang 2 đầu */
+  gap: 10px; /* Tạo khoảng cách 10px giữa 2 nút */
+  padding: 10px 15px; /* Căn lề trong (trên-dưới, trái-phải) */
+}
+
+/* Định dạng chung cho cả 2 nút */
+.card-buttons button {
+  flex: 1; /* Cho phép mỗi nút mở rộng để chiếm hết 50% chiều rộng trừ gap */
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease; /* Hiệu ứng mượt */
+}
+
+/* Nút Thêm vào giỏ (Màu trắng hoặc xám nhẹ) */
+.card-buttons button:first-child {
+  background-color: #f0f0f0; /* Màu nền xám nhạt */
+  color: #333;
+}
+.card-buttons button:first-child:hover {
+  background-color: #e0e0e0; /* Đậm hơn khi hover */
+}
+
+/* Nút Mua ngay (Giữ màu cam chủ đạo) */
+.card-buttons button:last-child {
+  background-color: orange;
+  color: white;
+}
+.card-buttons button:last-child:hover {
+  background-color: #e67e22; /* Cam đậm hơn khi hover */
+}
